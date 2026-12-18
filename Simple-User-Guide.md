@@ -38,7 +38,18 @@ If you are using a Steam account instead of an ArenaNet one, you must add USE_ST
 
 ## Step 3 (Without steam)
 This will depend on what you use (lutris, bottles, crossover, kegworks...). However, generally, you want to add a new game and point it to Gw2-Simple-Addon-loader.exe which you unzipped earlier. 
-You will then be very likely to need to perform step 5. A general troubleshoot step here is to start with a **brand new wine prefix** and then install dotnet48 to it (step 5). If you are on Mac, using DXMT is highly recommended.
+You will then be very likely to need to perform step 5. A general troubleshoot step here is to start with a **brand new wine prefix** and then install dotnet48 to it (step 5). If you are on Mac, see the section below.
+
+### Mac (CrossOver)
+The overlay needs the game **and** Blish to run on a graphics backend that supports shared textures. On Mac that means **DXMT** for both.
+
+CrossOver's default "Auto" graphics setting picks a backend per program. It can put Guild Wars 2 on DXMT while running `Blish HUD.exe` on D3DMetal, which does not implement shared textures. The game then runs normally, but Blish crashes right after login with `Could not create shared textures` and `E_NOTIMPL` from `GetSharedHandle` in the BlishHUD log.
+
+To avoid this, set the bottle's graphics backend to DXMT explicitly instead of leaving it on Auto (bottle settings in the CrossOver window, or `"CX_GRAPHICS_BACKEND" = "dxmt"` under `[EnvironmentVariables]` in the bottle's `cxbottle.conf`). Every program in the bottle then uses DXMT.
+
+Tested with CrossOver 26.3 on Apple Silicon: release 0.96 works with DXMT once both programs use it. Older CrossOver/DXMT versions may not support shared textures; in that case use DXVK or release 0.7.
+
+You will also need real dotnet48 in the bottle (step 5). CrossOver bottles do not have it by default.
 
 ## Step 4
 Try launching this new steam shortcut. You should have to enter your credentials on the gw2 launcher again as steam created a new wine prefix for the new entry. A flicker is expected when launching the game. At that point, everything should work and BlishHUD should have loaded along with the game. Note that if/when the game updates, it's possible blish will not load properly. Simply restart the launcher after such an update.
